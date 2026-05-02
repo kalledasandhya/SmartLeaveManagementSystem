@@ -1,0 +1,36 @@
+﻿
+@{
+    ViewBag.Title = "Dashboard";
+}
+
+<h2>Dashboard</h2>
+
+@model List<SmartLeaveManagementSystem.Models.Leave>
+
+<h2>Admin Dashboard</h2>
+
+<table border="1">
+    <tr>
+        <th>Employee ID</th>
+        <th>From</th>
+        <th>To</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.EmployeeId</td>
+            <td>@item.FromDate</td>
+            <td>@item.ToDate</td>
+            <td>@item.Reason</td>
+            <td>@item.Status</td>
+            <td>
+                @Html.ActionLink("Approve", "Approve", new { id = item.LeaveId }) |
+                @Html.ActionLink("Reject", "Reject", new { id = item.LeaveId })
+            </td>
+        </tr>
+    }
+</table>

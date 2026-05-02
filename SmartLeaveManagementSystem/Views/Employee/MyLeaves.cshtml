@@ -1,0 +1,31 @@
+﻿
+@{
+    ViewBag.Title = "MyLeaves";
+}
+
+<h2>MyLeaves</h2>
+
+@model List<SmartLeaveManagementSystem.Models.Leave>
+
+<h2>My Leaves</h2>
+
+<table border="1">
+    <tr>
+        <th>From Date</th>
+        <th>To Date</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th>Admin Comment</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.FromDate</td>
+            <td>@item.ToDate</td>
+            <td>@item.Reason</td>
+            <td>@item.Status</td>
+            <td>@item.AdminComment</td>
+        </tr>
+    }
+</table>
